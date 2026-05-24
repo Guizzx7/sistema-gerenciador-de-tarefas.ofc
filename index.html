@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Task Pro</title>
+
+<!-- Fonte Cinzel -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Fonte Poppins -->
+
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Seu CSS -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>
+<i class="fa-solid fa-list-check"></i>
+Task Pro
+</h1>
+
+<button id="themeToggle">
+🌙
+</button>
+
+</header>
+
+<div class="stats">
+
+<div class="card-stat">
+<h2 id="totalTasks">0</h2>
+<p>Total</p>
+</div>
+
+<div class="card-stat">
+<h2 id="completedTasks">0</h2>
+<p>Concluídas</p>
+</div>
+
+<div class="card-stat">
+<h2 id="pendingTasks">0</h2>
+<p>Pendentes</p>
+</div>
+
+</div>
+
+<div class="progress-container">
+<div id="progressBar"></div>
+</div>
+
+<div class="task-form">
+
+<input
+type="text"
+id="taskInput"
+placeholder="Digite sua tarefa">
+
+<select id="category">
+
+<option value="Trabalho">💼 Trabalho</option>
+
+<option value="Saúde">🏃 Saúde</option>
+
+<option value="Casa">🏠 Casa</option>
+
+<option value="Estudo">📚 Estudo</option>
+
+<option value="Relacionamento">❤️ Relacionamento</option>
+
+<option value="Outros">📌 Outros</option>
+
+</select>
+
+<input
+type="time"
+id="taskTime">
+
+<select id="priority">
+
+<option value="low">🔵 Tranquila</option>
+
+<option value="medium">🟡 Prioridade</option>
+
+<option value="high">🔴 Emergência</option>
+
+</select>
+
+<button onclick="addTask()">
+Adicionar
+</button>
+
+</div>
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchTask"
+placeholder="Pesquisar tarefa..."
+onkeyup="searchTasks()">
+
+</div>
+
+<div class="filters">
+
+<button onclick="filterTasks('all')">
+Todas
+</button>
+
+<button onclick="filterTasks('active')">
+Ativas
+</button>
+
+<button onclick="filterTasks('completed')">
+Concluídas
+</button>
+
+</div>
+
+<ul id="taskList"></ul>
+
+<button
+id="clear-completed"
+onclick="clearCompleted()">
+
+Limpar concluídas
+
+</button>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
